@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -24,16 +23,19 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* 배경 이미지 + parallax */}
+      {/* 배경 영상 + parallax */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
-        <Image
-          src={images.hero}
-          alt="제주도 비키니룸 두꺼비 TOAD 야간 외관"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={images.hero}
+          className="h-full w-full object-cover"
+          aria-hidden
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
       </motion.div>
       <motion.div
         style={{ opacity: overlayOpacity }}

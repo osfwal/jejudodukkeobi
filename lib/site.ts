@@ -23,12 +23,13 @@ export const site = {
 
 /**
  * 실제 매장 사진 (public/images/ 에 아래 파일명으로 저장하세요)
- *  ⚠️ 현재는 임시 플레이스홀더입니다. 두꺼비 실제 매장 사진을 받으면 반드시 교체하세요.
- *  facade.jpg        — 정면 외관
- *  entrance.jpg      — 입구
- *  lobby-art.jpg     — 로비
- *  reception.jpg     — 리셉션 데스크
- *  room-lounge.jpg   — 프라이빗 룸
+ *  facade.jpg        — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨 (hero 배경 영상의 포스터 프레임으로도 사용)
+ *  entrance.jpg      — 입구                      ⚠️ 아직 플레이스홀더
+ *  lobby-art.jpg     — 로비                      ⚠️ 아직 플레이스홀더
+ *  reception.jpg     — 리셉션 데스크              ⚠️ 아직 플레이스홀더
+ *  room-lounge.jpg   — 프라이빗 룸                ⚠️ 아직 플레이스홀더
+ *
+ * hero 배경은 public/videos/hero.mp4 (자동재생·음소거·반복) — facade.jpg는 그 poster 프레임.
  */
 export const images = {
   hero: "/images/facade.jpg",
@@ -76,7 +77,7 @@ export const features: Feature[] = [
 
 export type GalleryItem = { src: string; alt: string; span: "tall" | "wide" | "square" };
 export const gallery: GalleryItem[] = [
-  { src: "/images/facade.jpg", alt: "제주도 비키니룸 두꺼비 정면 외관", span: "tall" },
+  { src: "/images/facade.jpg", alt: "제주도 비키니룸 두꺼비 야외 라운지 풀사이드 전경", span: "tall" },
   { src: "/images/reception.jpg", alt: "제주 비키니룸 두꺼비 리셉션 데스크", span: "square" },
   { src: "/images/lobby-art.jpg", alt: "제주 비키니룸 두꺼비 로비", span: "wide" },
   { src: "/images/entrance.jpg", alt: "제주시 신제주 비키니룸 두꺼비 입구", span: "square" },
