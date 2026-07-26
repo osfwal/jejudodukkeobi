@@ -9,7 +9,7 @@ import {
 /** 브랜드 · 연락처 (실제 정보로 교체하는 유일한 지점) */
 export const site = {
   nameKr: "비키니룸 두꺼비",
-  nameEn: "TOAD",
+  nameEn: "Dukkeobi",
   fullTitle: "제주도 비키니룸 두꺼비 공식홈페이지",
   tagline: "제주 프리미엄 비키니룸 라운지",
   phone: "010-9049-1953",
@@ -18,19 +18,18 @@ export const site = {
   addressShort: "제주시 신광로 75",
   hoursLine: "연중무휴 24시간 영업 · 24시간 예약",
   mapQuery: "제주시 신광로 75",
-  copyright: "© 2026 제주도 비키니룸 두꺼비 TOAD. All rights reserved.",
+  copyright: "© 2026 제주도 비키니룸 두꺼비 Dukkeobi. All rights reserved.",
 } as const;
 
 /**
  * 실제 매장 사진 (public/images/). 두꺼비가 보유한 실사진은 이 1장(+영상)이 전부입니다.
  * 입구/로비/리셉션/프라이빗 룸 사진은 없어서 임의로 만들지 않았고, 있는 사진 1장을
- * hero 포스터·인트로·갤러리에 함께 재사용합니다. 실사진이 더 생기면 각 슬롯을 분리하세요.
+ * 인트로에 재사용합니다. 실사진이 더 생기면 슬롯을 분리하세요.
  *  jejudo-dukkeobi-pool-lounge.jpg — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨
  *
- * hero 배경은 public/videos/hero.mp4 (자동재생·음소거·반복) — 위 사진이 그 poster 프레임.
+ * hero 배경은 public/videos/hero.mp4 (자동재생·음소거·반복, 사진 없이 영상이 바로 나옴).
  */
 export const images = {
-  hero: "/images/jejudo-dukkeobi-pool-lounge.jpg",
   intro: "/images/jejudo-dukkeobi-pool-lounge.jpg",
 };
 
@@ -85,10 +84,6 @@ export const faqs: Faq[] = [
   {
     q: "비키니룸이 무엇인가요? 일반 퍼블릭과 어떻게 다른가요?",
     a: "비키니룸은 응대 직원이 비키니 콘셉트 의상으로 서비스하는 프라이빗 룸 형태의 라운지를 뜻합니다. 일반 퍼블릭·하이퍼블릭과는 콘셉트가 다르며, 두꺼비는 인원별 정찰제 안에서 독립된 프라이빗 룸을 제공합니다.",
-  },
-  {
-    q: "제주도 두꺼비, 영문 표기 TOAD도 같은 곳인가요?",
-    a: "네, 같은 곳입니다. 두꺼비를 영문으로 옮기면 TOAD이며, 제주도 두꺼비·제주 두꺼비·제주도 비키니룸 두꺼비·TOAD 모두 같은 매장을 가리킵니다.",
   },
   { q: "픽업 서비스가 정말 무료인가요?", a: "네. 제주도권 예약 고객께는 무료 픽업을, 자가용 방문 고객께는 무료 발렛파킹을 제공합니다. 픽업은 사전 예약이 필요합니다." },
   { q: "영업 시간이 어떻게 되나요?", a: "연중무휴 24시간 운영합니다. 언제 연락 주셔도 편하게 안내해 드립니다." },

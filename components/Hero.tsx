@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { images, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
 
@@ -23,14 +23,14 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* 배경 영상 + parallax */}
+      {/* 배경 영상 — 사진 없이 처음부터 바로 재생 */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster={images.hero}
+          preload="auto"
           className="h-full w-full object-cover"
           aria-hidden
         >
@@ -83,7 +83,7 @@ export default function Hero() {
             className="mt-7 max-w-xl text-lg font-light leading-relaxed text-white/85 md:text-xl"
           >
             제주에서 보내는 가장 특별한 밤. 신제주 제주 비키니룸의 기준, 제주도 두꺼비
-            (영문 <strong className="font-semibold text-white">TOAD</strong>, 제주 두꺼비·제주 비키니룸 두꺼비로도
+            (영문 <strong className="font-semibold text-white">Dukkeobi</strong>, 제주 두꺼비·제주 비키니룸 두꺼비로도
             검색해 찾아오시는 프리미엄 비키니룸 라운지)에서 방해받지 않는 온전한 시간을 경험하세요.
           </motion.p>
 

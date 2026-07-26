@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | 제주도 비키니룸 두꺼비 공식홈페이지",
   },
   description:
-    "제주도 비키니룸 두꺼비(TOAD) 공식 홈페이지. 제주 비키니룸·제주도 두꺼비·제주 두꺼비·제주 비키니룸 두꺼비를 찾는다면 이곳, 신제주 프리미엄 비키니룸 라운지. 24시간 예약 010-9049-1953, 인원별 정찰제, 제주도권 무료 픽업·무료 발렛파킹.",
+    "제주도 비키니룸 두꺼비(Dukkeobi) 공식 홈페이지. 제주 비키니룸·제주도 두꺼비·제주 두꺼비·제주 비키니룸 두꺼비를 찾는다면 이곳, 신제주 프리미엄 비키니룸 라운지. 24시간 예약 010-9049-1953, 인원별 정찰제, 제주도권 무료 픽업·무료 발렛파킹.",
   keywords: [
     // 메인 키워드
     "제주도 비키니룸",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "제주도 유흥",
     "제주 유흥",
     "제주 신광로 비키니룸",
-    "TOAD 제주",
+    "Dukkeobi 제주",
     "jeju bikini room",
     "jeju dukkeobi",
   ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     description:
       "제주 비키니룸·제주도 두꺼비의 기준. 신제주 프리미엄 비키니룸 라운지. 24시간 예약, 인원별 정찰제, 무료 픽업·발렛파킹.",
     images: [
-      { url: "/og-image.jpg", width: 1200, height: 630, alt: "제주도 비키니룸 두꺼비 TOAD" },
+      { url: "/og-image.jpg", width: 1200, height: 630, alt: "제주도 비키니룸 두꺼비 Dukkeobi" },
     ],
   },
   twitter: {
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { telephone: true },
-  applicationName: "제주도 비키니룸 두꺼비 TOAD",
+  applicationName: "제주도 비키니룸 두꺼비 Dukkeobi",
   authors: [{ name: "제주도 비키니룸 두꺼비" }],
   creator: "제주도 비키니룸 두꺼비",
   publisher: "제주도 비키니룸 두꺼비",
@@ -95,7 +95,7 @@ const jsonLd = {
       name: "제주도 비키니룸 두꺼비",
       alternateName: [
         "두꺼비",
-        "TOAD",
+        "Dukkeobi",
         "제주 두꺼비",
         "제주도 두꺼비",
         "제주 비키니룸",
@@ -146,7 +146,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "제주도 비키니룸 두꺼비 공식홈페이지",
-      alternateName: ["제주도 비키니룸 두꺼비 TOAD", "제주 비키니룸 두꺼비", "제주도 두꺼비"],
+      alternateName: ["제주도 비키니룸 두꺼비 Dukkeobi", "제주 비키니룸 두꺼비", "제주도 두꺼비"],
       inLanguage: "ko-KR",
       publisher: { "@id": `${siteUrl}/#business` },
     },
