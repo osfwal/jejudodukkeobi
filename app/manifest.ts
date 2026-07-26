@@ -12,6 +12,6 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0A0A0C",
     lang: "ko",
     categories: ["nightlife", "entertainment"],
-    icons: [{ src: "/icon", sizes: "64x64", type: "image/png" }],
+    icons: [{ src: "/icon.png", sizes: "256x256", type: "image/png" }],
   };
 }

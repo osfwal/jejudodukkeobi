@@ -24,7 +24,7 @@ app/
   layout.tsx        # 메타데이터(SEO)·JSON-LD·폰트 preconnect·Navbar/Footer
   page.tsx          # 섹션 조립
   globals.css       # Tailwind + 유틸
-  icon.tsx          # 파비콘 (임시 "두" 모노그램 — 실사진/간판 받으면 교체)
+  icon.png          # 파비콘 (야외 라운지 풀사이드 사진 크롭 — 간판 사진 받으면 교체 검토)
   manifest.ts       # PWA 매니페스트
   robots.ts / sitemap.ts
 components/
@@ -59,7 +59,8 @@ tailwind.config.ts  # 디자인 토큰
    사진은 없어서 플레이스홀더를 만들지 않았고, Gallery 섹션 자체를 제거했습니다 — 실사진이 더 생기면 채우세요.
    (다른 매장인 페이스/에이원의 사진을 재사용하면 안 됩니다 — 사실과 다르고, 여러 도메인이 동일 이미지를 쓰면 구글이
    "같은 운영자의 스팸 네트워크"로 의심할 수 있는 신호가 됩니다.)
-2. **파비콘** — 실제 간판 사진 도착 후, 간판 표기에 맞춰 `app/icon.tsx` 교체 (지금은 "두" 텍스트 모노그램 임시).
+2. **파비콘** — 완료. 야외 라운지 풀사이드 사진 크롭(`app/icon.png`)으로 확정. 실제 간판 사진이 생기면
+   간판 표기로 교체하는 것도 검토해 보세요.
 3. **도메인** — `jejudodukkeobi.co.kr`로 구매 확정, 아직 구매 전. 코드(`app/layout.tsx`, `app/sitemap.ts`,
    `app/robots.ts`의 `siteUrl` 상수)에는 이미 이 값으로 반영되어 있습니다. 실제 구매 시 이 스펠링 그대로
    구매해야 하며, 만약 다른 스펠링으로 구매하게 되면 세 파일 전부 교체해야 합니다.
