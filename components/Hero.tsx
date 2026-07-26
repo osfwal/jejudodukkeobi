@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -17,15 +17,24 @@ const prices = [
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
+
+  useEffect(() => {
+    // 모션 최소화 설정 사용자에게는 배경 영상을 첫 프레임에서 정지 (자동재생 X)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause();
+    }
+  }, []);
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
       {/* 배경 영상 — 사진 없이 처음부터 바로 재생 */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
