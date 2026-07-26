@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import Intro from "@/components/Intro";
 import Features from "@/components/Features";
-import Gallery from "@/components/Gallery";
 import Process from "@/components/Process";
 import SeoContent from "@/components/SeoContent";
 import FaqSection from "@/components/FaqSection";
@@ -13,7 +12,6 @@ export default function Home() {
       <Hero />
       <Intro />
       <Features />
-      <Gallery />
       <Process />
       <SeoContent />
       <FaqSection />

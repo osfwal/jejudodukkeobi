@@ -22,26 +22,22 @@ export const site = {
 } as const;
 
 /**
- * 실제 매장 사진 (public/images/ 에 아래 파일명으로 저장하세요)
- *  facade.jpg        — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨 (hero 배경 영상의 포스터 프레임으로도 사용)
- *  entrance.jpg      — 입구                      ⚠️ 아직 플레이스홀더
- *  lobby-art.jpg     — 로비                      ⚠️ 아직 플레이스홀더
- *  reception.jpg     — 리셉션 데스크              ⚠️ 아직 플레이스홀더
- *  room-lounge.jpg   — 프라이빗 룸                ⚠️ 아직 플레이스홀더
+ * 실제 매장 사진 (public/images/). 두꺼비가 보유한 실사진은 이 1장(+영상)이 전부입니다.
+ * 입구/로비/리셉션/프라이빗 룸 사진은 없어서 임의로 만들지 않았고, 있는 사진 1장을
+ * hero 포스터·인트로·갤러리에 함께 재사용합니다. 실사진이 더 생기면 각 슬롯을 분리하세요.
+ *  jejudo-dukkeobi-pool-lounge.jpg — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨
  *
- * hero 배경은 public/videos/hero.mp4 (자동재생·음소거·반복) — facade.jpg는 그 poster 프레임.
+ * hero 배경은 public/videos/hero.mp4 (자동재생·음소거·반복) — 위 사진이 그 poster 프레임.
  */
 export const images = {
-  hero: "/images/facade.jpg",
-  heroPortrait: "/images/reception.jpg",
-  intro: "/images/lobby-art.jpg",
+  hero: "/images/jejudo-dukkeobi-pool-lounge.jpg",
+  intro: "/images/jejudo-dukkeobi-pool-lounge.jpg",
 };
 
 export type NavLink = { label: string; href: string };
 export const navLinks: NavLink[] = [
   { label: "소개", href: "#intro" },
   { label: "서비스", href: "#features" },
-  { label: "갤러리", href: "#gallery" },
   { label: "이용안내", href: "#process" },
   { label: "유흥 가이드", href: "#guide" },
   { label: "FAQ", href: "#faq" },
@@ -73,15 +69,6 @@ export const features: Feature[] = [
     title: "24시간 예약 상담",
     desc: "언제 연락하셔도 빠르고 정확하게. 원하는 시간과 구성을 미리 조율합니다.",
   },
-];
-
-export type GalleryItem = { src: string; alt: string; span: "tall" | "wide" | "square" };
-export const gallery: GalleryItem[] = [
-  { src: "/images/facade.jpg", alt: "제주도 비키니룸 두꺼비 야외 라운지 풀사이드 전경", span: "tall" },
-  { src: "/images/reception.jpg", alt: "제주 비키니룸 두꺼비 리셉션 데스크", span: "square" },
-  { src: "/images/lobby-art.jpg", alt: "제주 비키니룸 두꺼비 로비", span: "wide" },
-  { src: "/images/entrance.jpg", alt: "제주시 신제주 비키니룸 두꺼비 입구", span: "square" },
-  { src: "/images/room-lounge.jpg", alt: "제주도 비키니룸 두꺼비 프라이빗 룸 내부", span: "tall" },
 ];
 
 export type Step = { no: string; title: string; desc: string };

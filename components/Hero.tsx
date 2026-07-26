@@ -97,7 +97,7 @@ export default function Hero() {
               <Phone size={18} strokeWidth={2} />
               바로 전화문의
             </Button>
-            <Button href="#gallery" variant="outline" size="lg" className="border-white/25 text-white hover:border-white">
+            <Button href="#intro" variant="outline" size="lg" className="border-white/25 text-white hover:border-white">
               둘러보기
               <ArrowRight size={18} strokeWidth={2} />
             </Button>

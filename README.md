@@ -28,7 +28,7 @@ app/
   manifest.ts       # PWA 매니페스트
   robots.ts / sitemap.ts
 components/
-  Navbar / Hero / Intro / Features / Gallery / Process / SeoContent / FaqSection / Contact / Footer
+  Navbar / Hero / Intro / Features / Process / SeoContent / FaqSection / Contact / Footer
   CopyAddress.tsx
   providers/SmoothScroll.tsx        # Lenis
   ui/ Button · Section · Reveal · Card · Faq   # 재사용 컴포넌트
@@ -36,10 +36,15 @@ lib/
   site.ts           # ★ 브랜드·연락처·이미지·FAQ 등 모든 콘텐츠
   utils.ts          # cn()
 public/
-  images/           # ⚠️ 현재 전부 플레이스홀더 — 두꺼비 실제 매장 사진 5장 필요
-  og-image.jpg      # 공유 썸네일 1200×630 (임시 플레이스홀더)
+  images/jejudo-dukkeobi-pool-lounge.jpg   # 보유 실사진 1장 (hero 포스터·인트로에 재사용)
+  videos/hero.mp4                          # hero 배경 영상 (자동재생·음소거·반복)
+  og-image.jpg                             # 공유 썸네일 1200×630, 위 사진에서 크롭
 tailwind.config.ts  # 디자인 토큰
 ```
+
+> Gallery 섹션은 없습니다 — 두꺼비가 보유한 실사진이 1장뿐이라, 입구/로비/리셉션/프라이빗 룸을
+> 나열하는 갤러리 그리드를 억지로 채우지 않고 섹션 자체를 뺐습니다. 사진이 더 생기면
+> `components/Gallery.tsx`를 (에이원 프로젝트 참고해) 다시 만들고 `app/page.tsx`·`navLinks`에 추가하세요.
 
 ## 브랜드 정보
 - 상호: 제주도 비키니룸 두꺼비 (TOAD)
@@ -49,12 +54,12 @@ tailwind.config.ts  # 디자인 토큰
 - 가격: 1인 ₩320,000 · 2인 ₩440,000 · 3인 ₩560,000 · 4인~ 문의 (페이스·에이원과 동일 기준가)
 
 ## ⚠️ 배포 전 반드시 처리할 것
-1. **매장 사진** — `public/images/facade.jpg`, `entrance.jpg`, `lobby-art.jpg`, `reception.jpg`, `room-lounge.jpg`,
-   `og-image.jpg` 전부 현재 "PHOTO NEEDED" 플레이스홀더 상태입니다. **두꺼비 실제 매장 사진**으로 교체해야 배포 가능합니다.
+1. **매장 사진** — 완료(현재 보유분 기준). 야외 라운지 풀사이드 사진 1장을 `jejudo-dukkeobi-pool-lounge.jpg`로
+   받아 hero 배경 영상(`videos/hero.mp4`)의 포스터·인트로·og-image에 재사용 중입니다. 입구/로비/리셉션/프라이빗 룸
+   사진은 없어서 플레이스홀더를 만들지 않았고, Gallery 섹션 자체를 제거했습니다 — 실사진이 더 생기면 채우세요.
    (다른 매장인 페이스/에이원의 사진을 재사용하면 안 됩니다 — 사실과 다르고, 여러 도메인이 동일 이미지를 쓰면 구글이
-   "같은 운영자의 스팸 네트워크"로 의심할 수 있는 신호가 됩니다.) 실사진 도착하면 A-ONE 프로젝트에서 했던 것처럼
-   `sharp`로 재인코딩/압축하고, 키워드 포함 파일명(`jejudo-dukkeobi-*.jpg` 형태)으로 리네이밍 권장.
-2. **파비콘** — 실사진(간판) 도착 후, 실제 간판 표기에 맞춰 `app/icon.tsx` 교체.
+   "같은 운영자의 스팸 네트워크"로 의심할 수 있는 신호가 됩니다.)
+2. **파비콘** — 실제 간판 사진 도착 후, 간판 표기에 맞춰 `app/icon.tsx` 교체 (지금은 "두" 텍스트 모노그램 임시).
 3. **도메인** — 아직 미구매. 현재 코드에는 `jejudukkeobi.co.kr`가 **임시값**으로 하드코딩되어 있습니다
    (`app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`의 `siteUrl` 상수). 실제 구매하는 도메인이 이 값과 다르면
    반드시 세 파일 전부 실제 도메인으로 교체해야 합니다.
@@ -104,7 +109,7 @@ GBP 등록 시 위 4가지를 정확히 일치시키세요. **상호명 필드�
 JSON-LD `LocalBusiness.name`도 그 값과 정확히 일치하도록 교체하세요 (페이스/에이원 때와 동일한 이유 — NAP 일치).
 
 ## 다음 단계 (검색 상위노출)
-1. 매장 사진 확보 → `public/images/` 채우기 → 파비콘 교체
+1. 추가 매장 사진 확보 시 → `public/images/` 채우고 Gallery 섹션 복원 → 파비콘 교체
 2. 도메인 구매(코드의 `jejudukkeobi.co.kr` 임시값과 다르면 교체) → GitHub 별도 계정에 push → Vercel 배포 → 도메인 연결
 3. 구글 서치콘솔 + 네이버 서치어드바이저 등록 → 사이트맵 제출 → 색인 요청
 4. 구글 마이 비즈니스 + 네이버 스마트플레이스 등록 (정확한 좌표 반영 포함)

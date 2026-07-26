@@ -31,7 +31,7 @@ export default function Intro() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-img">
             <Image
               src={images.intro}
-              alt="제주 비키니룸 두꺼비 로비"
+              alt="제주 비키니룸 두꺼비 야외 라운지 풀사이드"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover transition-transform duration-700 ease-soft hover:scale-105"

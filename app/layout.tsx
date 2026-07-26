@@ -116,9 +116,7 @@ const jsonLd = {
         { "@type": "Offer", name: "3인 이용료", price: "560000", priceCurrency: "KRW" },
       ],
       image: [
-        `${siteUrl}/images/facade.jpg`,
-        `${siteUrl}/images/lobby-art.jpg`,
-        `${siteUrl}/images/room-lounge.jpg`,
+        `${siteUrl}/images/jejudo-dukkeobi-pool-lounge.jpg`,
       ],
       address: {
         "@type": "PostalAddress",

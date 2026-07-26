@@ -74,12 +74,12 @@ export default function SeoContent() {
                 제주도 두꺼비를 선택하는 이유
               </h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
-                입구부터 룸 내부까지, 두꺼비는 공간 자체를 경험으로 설계했습니다. 제주도권 예약
-                고객께는 무료 픽업을, 자가용 방문 고객께는 무료 발렛파킹을 제공합니다. 실제 공간은{" "}
-                <Link href="#gallery" className="text-accent underline-offset-4 hover:underline">
-                  갤러리
+                두꺼비는 공간 자체를 경험으로 설계했습니다. 제주도권 예약 고객께는 무료 픽업을,
+                자가용 방문 고객께는 무료 발렛파킹을 제공합니다. 자세한 서비스 구성은{" "}
+                <Link href="#features" className="text-accent underline-offset-4 hover:underline">
+                  서비스 안내
                 </Link>
-                에서 미리 보실 수 있습니다.
+                에서 확인하실 수 있습니다.
               </p>
             </article>
 

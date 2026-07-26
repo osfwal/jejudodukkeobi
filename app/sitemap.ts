@@ -11,13 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       // 구글 이미지 검색 노출용
-      images: [
-        `${siteUrl}/images/facade.jpg`,
-        `${siteUrl}/images/entrance.jpg`,
-        `${siteUrl}/images/lobby-art.jpg`,
-        `${siteUrl}/images/reception.jpg`,
-        `${siteUrl}/images/room-lounge.jpg`,
-      ],
+      images: [`${siteUrl}/images/jejudo-dukkeobi-pool-lounge.jpg`],
     },
   ];
 }
