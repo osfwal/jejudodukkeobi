@@ -1,0 +1,106 @@
+import Link from "next/link";
+import { Section, SectionLabel, SectionTitle } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { site } from "@/lib/site";
+
+/**
+ * 검색엔진이 읽을 실질 본문 섹션.
+ * 메인 키워드: 제주도 비키니룸 / 제주 비키니룸 / 제주도 두꺼비 / 제주 두꺼비 / 제주도 비키니룸 두꺼비 / 제주 비키니룸 두꺼비
+ * 서브 키워드: 제주도 유흥 / 제주 유흥
+ * 키워드를 억지로 반복하지 않고, 검색 의도(무엇을·어디서·얼마에)에 답하도록 작성.
+ */
+export default function SeoContent() {
+  return (
+    <Section id="guide" soft>
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <SectionLabel>Guide</SectionLabel>
+          <SectionTitle>
+            제주도 유흥,
+            <br />
+            어디로 가야 할까요
+          </SectionTitle>
+          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-sub">
+            처음 찾는 분도 헤매지 않도록, 제주 유흥의 기본부터 두꺼비의 이용 방법까지 정리했습니다.
+          </p>
+        </Reveal>
+
+        <Reveal className="lg:col-span-7">
+          <div className="space-y-12">
+            <article>
+              <h3 className="text-xl font-semibold md:text-2xl">제주 비키니룸의 중심, 신제주 신광로</h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                제주도 유흥을 찾는 분들이 가장 먼저 향하는 곳 중 하나가 신제주입니다. 제주 두꺼비를
+                검색해 찾아오시는 분들도 마찬가지로 이 일대를 먼저 살펴보게 됩니다. 제주공항에서
+                차량으로 약 10분 거리라 이동이 편하고, 숙소가 밀집해 방문 후 복귀도 수월합니다.
+                제주도 비키니룸 두꺼비는 그 중심인{" "}
+                <strong className="font-medium text-ink">{site.address}</strong>에 자리합니다.
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-semibold md:text-2xl">제주도 비키니룸이란 무엇인가요</h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                비키니룸은 독립된 프라이빗 룸에서 음료와 대화를 즐기는 형태의 라운지를 뜻합니다.
+                제주 유흥 업소마다 구성과 요금 체계가 달라 처음에는 비교가 어렵습니다. 두꺼비는
+                인원별 정찰제를 적용해, 방문 전 안내받은 금액 그대로 이용하실 수 있습니다. 자세한
+                구성은{" "}
+                <Link href="#features" className="text-accent underline-offset-4 hover:underline">
+                  서비스 안내
+                </Link>
+                와{" "}
+                <Link href="#faq" className="text-accent underline-offset-4 hover:underline">
+                  자주 묻는 질문
+                </Link>
+                에서 확인하세요. 제주 비키니룸을 처음 이용하시는 분도 편하게 안내해 드립니다.
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-semibold md:text-2xl">비키니룸과 퍼블릭, 무엇이 다른가요</h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                퍼블릭·하이퍼블릭이 인테리어와 공간 구성에 무게를 둔 형태라면, 비키니룸은 응대
+                콘셉트 자체가 다른 별개의 업종입니다. 제주도 두꺼비는 프리미엄 인테리어와 독립된
+                프라이빗 룸을 갖추고, 인원별 정찰제 안에서 격을 갖춘 시간을 제공합니다. 자세한 차이는{" "}
+                <Link href="#faq" className="text-accent underline-offset-4 hover:underline">
+                  FAQ
+                </Link>
+                에서도 확인하실 수 있습니다.
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-semibold md:text-2xl">
+                제주도 두꺼비를 선택하는 이유
+              </h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                입구부터 룸 내부까지, 두꺼비는 공간 자체를 경험으로 설계했습니다. 제주도권 예약
+                고객께는 무료 픽업을, 자가용 방문 고객께는 무료 발렛파킹을 제공합니다. 실제 공간은{" "}
+                <Link href="#gallery" className="text-accent underline-offset-4 hover:underline">
+                  갤러리
+                </Link>
+                에서 미리 보실 수 있습니다.
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-semibold md:text-2xl">예약과 방문 안내</h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                예약은 24시간 가능합니다. 방문 시간과 인원, 원하는 구성을 알려주시면 룸을 준비해
+                둡니다. 영업은 연중무휴 24시간이며, 언제 방문하셔도 온전한 시간을 보내실 수
+                있습니다. 문의는{" "}
+                <a
+                  href={site.phoneHref}
+                  className="font-medium text-ink underline underline-offset-4"
+                >
+                  {site.phone}
+                </a>
+                로 연락 주시면 빠르게 안내해 드립니다.
+              </p>
+            </article>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}

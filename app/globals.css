@@ -1,0 +1,52 @@
+/* Pretendard 는 layout.tsx <head> 에서 preconnect + link 로 로드합니다.
+   CSS @import 는 렌더링을 차단해 LCP(Core Web Vitals)를 악화시킵니다. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    letter-spacing: -0.02em;
+    line-height: 1.7;
+    font-feature-settings: "ss06", "cv11";
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
