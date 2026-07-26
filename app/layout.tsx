@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 import { site, faqs } from "@/lib/site";
 import "./globals.css";
 
-// ⚠️ 도메인 미구매 상태의 임시값입니다. 실제 도메인 구매 후 이 값을 교체하세요.
-const siteUrl = "https://www.jejudukkeobi.co.kr";
+// 확정된 도메인 (구매 진행 예정)
+const siteUrl = "https://www.jejudodukkeobi.co.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
