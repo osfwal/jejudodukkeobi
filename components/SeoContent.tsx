@@ -70,6 +70,20 @@ export default function SeoContent() {
             </article>
 
             <article>
+              <h3 className="text-xl font-semibold md:text-2xl">제주도 비키니룸 예약 전 확인해야 할 것</h3>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                제주도 비키니룸을 처음 알아보실 때 가장 많이 궁금해하시는 부분은 실제 결제 금액입니다.
+                업소마다 안내받은 금액과 방문 후 청구 금액이 다른 경우가 있어, 예약 시점에 인원별
+                총액과 포함 구성을 명확히 확인하는 것이 좋습니다. 두꺼비는 인원별 정찰제를 전화 상담
+                단계에서부터 안내해 드리며, 방문 후 추가 청구가 없습니다. 자세한 내용은{" "}
+                <Link href="#faq" className="text-accent underline-offset-4 hover:underline">
+                  자주 묻는 질문
+                </Link>
+                에서 확인하세요.
+              </p>
+            </article>
+
+            <article>
               <h3 className="text-xl font-semibold md:text-2xl">
                 제주도 두꺼비를 선택하는 이유
               </h3>
