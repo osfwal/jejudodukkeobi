@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // changefreq/priority는 구글이 무시하므로 제거.
       lastModified: site.updatedAt,
       // 구글 이미지 검색 노출용
-      images: [`${siteUrl}/images/jejudo-bikini-room-dukkeobi-pool-lounge.jpg`],
+      images: [`${siteUrl}/images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg`],
     },
   ];
 }

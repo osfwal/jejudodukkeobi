@@ -40,12 +40,12 @@ export const priceTiers: PriceTier[] = [
  * 실제 매장 사진 (public/images/). 두꺼비가 보유한 실사진은 이 1장(+영상)이 전부입니다.
  * 입구/로비/리셉션/프라이빗 룸 사진은 없어서 임의로 만들지 않았고, 있는 사진 1장을
  * 인트로에 재사용합니다. 실사진이 더 생기면 슬롯을 분리하세요.
- *  jejudo-bikini-room-dukkeobi-pool-lounge.jpg — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨
+ *  jejudo-bikiniroom-dukkeobi-pool-lounge.jpg — 야외 라운지 풀사이드 전경  ✅ 실사진 적용됨
  *
  * hero 배경은 public/videos/hero-v2.mp4 (자동재생·음소거·반복, 포스터 hero-poster.webp).
  */
 export const images = {
-  intro: "/images/jejudo-bikini-room-dukkeobi-pool-lounge.jpg",
+  intro: "/images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg",
 };
 
 export type NavLink = { label: string; href: string };

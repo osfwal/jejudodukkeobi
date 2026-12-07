@@ -36,7 +36,7 @@ lib/
   site.ts           # ★ 브랜드·연락처·이미지·FAQ 등 모든 콘텐츠
   utils.ts          # cn()
 public/
-  images/jejudo-bikini-room-dukkeobi-pool-lounge.jpg   # 보유 실사진 1장 (hero 포스터·인트로에 재사용)
+  images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg   # 보유 실사진 1장 (hero 포스터·인트로에 재사용)
   videos/hero-v2.mp4                       # hero 배경 영상 (H.264 재압축, 자동재생·음소거·반복)
   og-image.jpg                             # 공유 썸네일 1200×630, 위 사진에서 크롭
 tailwind.config.ts  # 디자인 토큰
@@ -54,7 +54,7 @@ tailwind.config.ts  # 디자인 토큰
 - 가격: 1인 ₩320,000 · 2인 ₩440,000 · 3인 ₩560,000 · 4인~ 문의 (페이스·에이원과 동일 기준가)
 
 ## ⚠️ 배포 전 반드시 처리할 것
-1. **매장 사진** — 완료(현재 보유분 기준). 야외 라운지 풀사이드 사진 1장을 `jejudo-bikini-room-dukkeobi-pool-lounge.jpg`로
+1. **매장 사진** — 완료(현재 보유분 기준). 야외 라운지 풀사이드 사진 1장을 `jejudo-bikiniroom-dukkeobi-pool-lounge.jpg`로
    받아 hero 배경 영상(`videos/hero-v2.*`)의 포스터·인트로·og-image에 재사용 중입니다. 입구/로비/리셉션/프라이빗 룸
    사진은 없어서 플레이스홀더를 만들지 않았고, Gallery 섹션 자체를 제거했습니다 — 실사진이 더 생기면 채우세요.
    (다른 매장인 페이스/에이원의 사진을 재사용하면 안 됩니다 — 사실과 다르고, 여러 도메인이 동일 이미지를 쓰면 구글이

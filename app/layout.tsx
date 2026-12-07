@@ -114,7 +114,7 @@ const jsonLd = {
           priceCurrency: "KRW",
         })),
       image: [
-        `${siteUrl}/images/jejudo-bikini-room-dukkeobi-pool-lounge.jpg`,
+        `${siteUrl}/images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg`,
       ],
       address: {
         "@type": "PostalAddress",
@@ -158,7 +158,7 @@ const jsonLd = {
       isPartOf: { "@id": `${siteUrl}/#website` },
       about: { "@id": `${siteUrl}/#business` },
       dateModified: site.updatedAt,
-      primaryImageOfPage: `${siteUrl}/images/jejudo-bikini-room-dukkeobi-pool-lounge.jpg`,
+      primaryImageOfPage: `${siteUrl}/images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg`,
     },
     {
       "@type": "FAQPage",
