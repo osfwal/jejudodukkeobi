@@ -30,9 +30,9 @@ export const site = {
 /** 인원별 공식 정찰 가격 — 히어로 · 요금 섹션 · JSON-LD Offer 가 모두 이 값을 씀 (한 곳만 고치면 됨) */
 export type PriceTier = { label: string; display: string; amount?: number };
 export const priceTiers: PriceTier[] = [
-  { label: "1인", display: "₩320,000", amount: 320000 },
-  { label: "2인", display: "₩440,000", amount: 440000 },
-  { label: "3인", display: "₩560,000", amount: 560000 },
+  { label: "1인", display: "₩330,000", amount: 330000 },
+  { label: "2인", display: "₩450,000", amount: 450000 },
+  { label: "3인", display: "₩570,000", amount: 570000 },
   { label: "4인~", display: "문의" },
 ];
 
@@ -96,7 +96,7 @@ export const steps: Step[] = [
 export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   { q: "예약은 어떻게 하나요?", a: `전화(${site.phone})로 24시간 예약 가능합니다. 방문 시간과 인원을 미리 알려주시면 더 원활하게 안내해 드립니다.` },
-  { q: "가격은 어떻게 되나요?", a: "인원별 정찰제로 안내해 드립니다. 1인 32만원, 2인 44만원, 3인 56만원부터이며, 4인 이상과 자세한 주대는 전화로 문의해 주세요." },
+  { q: "가격은 어떻게 되나요?", a: "인원별 정찰제로 안내해 드립니다. 1인 33만원, 2인 45만원, 3인 57만원부터이며, 4인 이상과 자세한 주대는 전화로 문의해 주세요." },
   {
     q: "비키니룸이 무엇인가요? 일반 퍼블릭과 어떻게 다른가요?",
     a: "비키니룸은 응대 직원이 비키니 콘셉트 의상으로 서비스하는 프라이빗 룸 형태의 라운지를 뜻합니다. 일반 퍼블릭·하이퍼블릭과는 콘셉트가 다르며, 두꺼비는 인원별 정찰제 안에서 독립된 프라이빗 룸을 제공합니다.",
