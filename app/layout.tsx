@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site, faqs, priceTiers } from "@/lib/site";
+import { site, faqs, priceTiers, priceIncludes, priceAllInclusive, usage } from "@/lib/site";
 // Pretendard 자체 호스팅 (npm 패키지) — 외부 CDN(jsdelivr) 연결·렌더링 차단 제거.
 // unicode-range 분할(dynamic subset)이라 페이지에 쓰인 글자 묶음만 내려받음.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   // 키워드 나열 대신 검색자가 바로 쓸 수 있는 정보(위치·공식 가격·예약)로 구성한 자연 문장
   description:
-    "제주도 비키니룸 두꺼비가 직접 운영하는 공식 홈페이지입니다. 제주공항에서 차로 약 10분 거리인 신제주 신광로 75에 있으며, 1인 33만원부터 시작하는 인원별 공식 가격과 무료 픽업·발렛, 24시간 예약 방법을 안내합니다.",
+    "제주도 비키니룸 두꺼비가 직접 운영하는 공식 홈페이지입니다. 제주공항에서 차로 약 10분 거리인 신제주 신광로 75에 있으며, 1인 33만원부터 양주·안주·TC·룸비까지 모두 포함된 인원별 공식 가격과 제주도 전역 무료 픽업, 24시간 예약 방법을 안내합니다.",
   keywords: [
     // 메인 키워드
     "제주도 비키니룸",
@@ -102,7 +102,7 @@ const jsonLd = {
       // 실제로 불리는 상호 변형만. "제주도 비키니룸" 같은 업종 일반명은 상호가 아니므로 넣지 않음
       alternateName: ["두꺼비", "Dukkeobi", "제주 두꺼비", "제주도 두꺼비", "제주 비키니룸 두꺼비"],
       description:
-        "제주시 신제주에 위치한 프리미엄 비키니룸 라운지. 인원별 정찰제, 제주도권 무료 픽업 및 무료 발렛파킹 제공.",
+        "제주시 신제주 신광로에 위치한 프리미엄 비키니룸 라운지. 주대·TC·룸비 포함 인원별 정찰제, 제주도 전역 24시간 무료 픽업 및 무료 발렛파킹 제공.",
       url: siteUrl,
       telephone: "+82-10-9049-1953",
       // 구글 권장 형식(숫자 범위, 100자 미만) — 인원별 공식 가격 최저~최고
@@ -115,6 +115,7 @@ const jsonLd = {
         .map((p) => ({
           "@type": "Offer",
           name: `${p.label} 이용료`,
+          description: `${priceIncludes.join(", ")} 포함, ${priceAllInclusive.join("·")} 포함, 기본 ${usage.baseMinutes}분`,
           price: String(p.amount),
           priceCurrency: "KRW",
         })),

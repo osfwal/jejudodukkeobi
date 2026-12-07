@@ -32,7 +32,7 @@ export default function Contact() {
                 </RevealItem>
                 <RevealItem>
                   <p className="mt-6 max-w-md text-lg font-light leading-relaxed text-white/70">
-                    원하시는 시간과 인원, 구성을 알려주시면 가장 알맞은 자리를 준비해 두겠습니다.
+                    원하시는 시간과 인원, 픽업 위치를 알려주시면 가장 알맞은 자리를 준비해 두겠습니다.
                   </p>
                 </RevealItem>
               </Reveal>
