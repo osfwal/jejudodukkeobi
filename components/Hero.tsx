@@ -142,11 +142,10 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: 0.5 }}
             className="mt-3 text-xs text-white/45"
           >
-            * 포함 구성과 자세한 주대는{" "}
+            * 포함 구성과 자세한 주대는 예약 전화로 안내해 드립니다 ·{" "}
             <a href="#pricing" className="underline underline-offset-4 hover:text-white/80">
-              요금 안내
+              요금 안내 보기
             </a>
-            를 참고하시거나 전화로 문의해 주세요
           </motion.p>
         </div>
       </div>

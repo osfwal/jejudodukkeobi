@@ -90,12 +90,15 @@ export default function SeoContent() {
                 제주도 두꺼비를 선택하는 이유
               </h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
-                두꺼비는 공간 자체를 경험으로 설계했습니다. 제주도권 예약 고객께는 무료 픽업을,
-                자가용 방문 고객께는 무료 발렛파킹을 제공합니다. 자세한 서비스 구성은{" "}
-                <Link href="#features" className="text-accent underline-offset-4 hover:underline">
-                  서비스 안내
+                첫째, 가격을 숨기지 않습니다. 인원별 금액을{" "}
+                <Link href="#pricing" className="text-accent underline-offset-4 hover:underline">
+                  공식 요금 안내
                 </Link>
-                에서 확인하실 수 있습니다.
+                에 그대로 공개하고, 예약 전화에서도 같은 금액으로 안내합니다. 둘째, 오가는 길이
+                편합니다. 공항에서 가깝고, 차가 없으면 픽업을, 차가 있으면 발렛을 이용하실 수 있어
+                이동 걱정이 없습니다. 셋째, 시간 제약이 없습니다. 연중무휴 24시간 운영이라 늦은 밤
+                도착하는 일정이나 여행 마지막 날 새벽에도 예약하실 수 있습니다. 인원을 미리 알려주시면
+                그에 맞는 룸을 준비해 둡니다.
               </p>
             </article>
 

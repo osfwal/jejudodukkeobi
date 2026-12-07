@@ -21,7 +21,7 @@ export default function Intro() {
           </RevealItem>
           <RevealItem>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-sub">
-              신제주 중심가의 프라이빗 라운지에서, 정찰제 안의 투명한 경험과 방해받지 않는 시간을
+              신제주 신광로의 프라이빗 라운지에서, 정찰제 안의 투명한 경험과 방해받지 않는 시간을
               누리세요. 처음 오시는 분도 부담 없이, 익숙한 분께는 늘 한결같이.
             </p>
           </RevealItem>
