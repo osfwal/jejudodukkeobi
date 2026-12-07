@@ -24,7 +24,9 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* 배경 영상 — 첫 프레임 포스터(21KB)를 먼저 그려 모바일 첫 화면을 빠르게 띄움 */}
+      {/* 배경 영상 — 첫 프레임 포스터(WebP 13KB)를 먼저 그려 모바일 첫 화면을 빠르게 띄움.
+          WebM(VP9, 627KB) 우선, 미지원 브라우저는 MP4(H.264, 702KB). 원본 1.73MB 대비 약 60% 감량.
+          파일명을 -v2로 바꾼 이유: /videos/* 는 1년 immutable 캐시라 같은 이름으로 덮어쓰면 재방문자에게 갱신이 안 됨 */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
         <video
           ref={videoRef}
@@ -33,11 +35,12 @@ export default function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster="/images/hero-poster.jpg"
+          poster="/images/hero-poster.webp"
           className="h-full w-full object-cover"
           aria-hidden
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src="/videos/hero-v2.webm" type="video/webm" />
+          <source src="/videos/hero-v2.mp4" type="video/mp4" />
         </video>
       </motion.div>
       <motion.div

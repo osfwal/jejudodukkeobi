@@ -37,7 +37,7 @@ lib/
   utils.ts          # cn()
 public/
   images/jejudo-dukkeobi-pool-lounge.jpg   # 보유 실사진 1장 (hero 포스터·인트로에 재사용)
-  videos/hero.mp4                          # hero 배경 영상 (자동재생·음소거·반복)
+  videos/hero-v2.webm, hero-v2.mp4         # hero 배경 영상 (WebM 우선, MP4 폴백)
   og-image.jpg                             # 공유 썸네일 1200×630, 위 사진에서 크롭
 tailwind.config.ts  # 디자인 토큰
 ```
@@ -55,7 +55,7 @@ tailwind.config.ts  # 디자인 토큰
 
 ## ⚠️ 배포 전 반드시 처리할 것
 1. **매장 사진** — 완료(현재 보유분 기준). 야외 라운지 풀사이드 사진 1장을 `jejudo-dukkeobi-pool-lounge.jpg`로
-   받아 hero 배경 영상(`videos/hero.mp4`)의 포스터·인트로·og-image에 재사용 중입니다. 입구/로비/리셉션/프라이빗 룸
+   받아 hero 배경 영상(`videos/hero-v2.*`)의 포스터·인트로·og-image에 재사용 중입니다. 입구/로비/리셉션/프라이빗 룸
    사진은 없어서 플레이스홀더를 만들지 않았고, Gallery 섹션 자체를 제거했습니다 — 실사진이 더 생기면 채우세요.
    (다른 매장인 페이스/에이원의 사진을 재사용하면 안 됩니다 — 사실과 다르고, 여러 도메인이 동일 이미지를 쓰면 구글이
    "같은 운영자의 스팸 네트워크"로 의심할 수 있는 신호가 됩니다.)
