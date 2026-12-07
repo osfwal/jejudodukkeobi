@@ -29,7 +29,7 @@ export default function SeoContent() {
         <Reveal className="lg:col-span-7">
           <div className="space-y-12">
             <article>
-              <h3 className="text-xl font-semibold md:text-2xl">제주 연동 비키니룸, 신제주 신광로</h3>
+              <h3 className="text-xl font-semibold md:text-2xl">제주 비키니룸의 중심, 신제주 신광로</h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
                 제주에서 밤 시간을 보낼 곳을 찾는 분들이 가장 먼저 살펴보는 곳 중 하나가 신제주입니다.
                 제주공항에서 차량으로 약 10분 거리라 이동이 편하고, 주변에 숙소가 많아 방문 후 복귀도
