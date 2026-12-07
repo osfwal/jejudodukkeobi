@@ -29,11 +29,11 @@ export default function SeoContent() {
         <Reveal className="lg:col-span-7">
           <div className="space-y-12">
             <article>
-              <h3 className="text-xl font-semibold md:text-2xl">제주 비키니룸의 중심, 신제주 신광로</h3>
+              <h3 className="text-xl font-semibold md:text-2xl">제주 연동 비키니룸, 신제주 신광로</h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
                 제주에서 밤 시간을 보낼 곳을 찾는 분들이 가장 먼저 살펴보는 곳 중 하나가 신제주입니다.
                 제주공항에서 차량으로 약 10분 거리라 이동이 편하고, 주변에 숙소가 많아 방문 후 복귀도
-                수월합니다. 두꺼비는 이 일대의 큰길인 신광로,{" "}
+                수월합니다. 두꺼비는 신제주 연동을 남북으로 지나는 큰길인 신광로,{" "}
                 <strong className="font-medium text-ink">{site.address}</strong>에 있습니다. 차가 없으셔도
                 예약 시 제주도권 무료 픽업을 요청하실 수 있습니다.
               </p>
@@ -80,8 +80,8 @@ export default function SeoContent() {
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
                 평범한 술자리보다 분위기가 확실히 다른 자리를 원하실 때, 생일이나 여행 마지막 밤처럼
                 기억에 남기고 싶은 날, 일행끼리만 조용히 시간을 보내고 싶을 때 찾으시는 분이 많습니다.
-                룸이 개별로 분리돼 있어 다른 손님과 마주칠 일이 적고, 신광로는 연동 번화가보다 차분한
-                편이라 오가는 길도 부담이 덜합니다. 만 19세 이상 성인만 이용하실 수 있습니다.
+                룸이 개별로 분리돼 있어 다른 손님과 마주칠 일이 적고, 신광로는 같은 연동 안에서도 번화가
+                한복판보다 차분한 편이라 오가는 길도 부담이 덜합니다. 만 19세 이상 성인만 이용하실 수 있습니다.
               </p>
             </article>
 
