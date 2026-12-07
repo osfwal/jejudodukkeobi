@@ -19,7 +19,22 @@ export const site = {
   hoursLine: "연중무휴 24시간 영업 · 24시간 예약",
   mapQuery: "제주시 신광로 75",
   copyright: "© 2026 제주도 비키니룸 두꺼비 Dukkeobi. All rights reserved.",
+  /**
+   * 페이지 내용을 실제로 고친 날짜. 사이트맵 lastmod · JSON-LD dateModified · 화면 표기가 모두 이 값을 씀.
+   * 내용 변경 없이 날짜만 올리면 구글이 lastmod를 신뢰하지 않게 되므로, 실제 수정할 때만 갱신할 것.
+   */
+  updatedAt: "2026-12-07",
+  updatedAtLabel: "2026년 12월 7일",
 } as const;
+
+/** 인원별 공식 정찰 가격 — 히어로 · 요금 섹션 · JSON-LD Offer 가 모두 이 값을 씀 (한 곳만 고치면 됨) */
+export type PriceTier = { label: string; display: string; amount?: number };
+export const priceTiers: PriceTier[] = [
+  { label: "1인", display: "₩320,000", amount: 320000 },
+  { label: "2인", display: "₩440,000", amount: 440000 },
+  { label: "3인", display: "₩560,000", amount: 560000 },
+  { label: "4인~", display: "문의" },
+];
 
 /**
  * 실제 매장 사진 (public/images/). 두꺼비가 보유한 실사진은 이 1장(+영상)이 전부입니다.
@@ -36,6 +51,7 @@ export const images = {
 export type NavLink = { label: string; href: string };
 export const navLinks: NavLink[] = [
   { label: "소개", href: "#intro" },
+  { label: "요금", href: "#pricing" },
   { label: "서비스", href: "#features" },
   { label: "이용안내", href: "#process" },
   { label: "유흥 가이드", href: "#guide" },
@@ -96,5 +112,13 @@ export const faqs: Faq[] = [
   {
     q: "제주도 비키니룸을 처음 이용하는데, 예약은 얼마나 전에 해야 하나요?",
     a: "당일 예약도 가능합니다. 다만 원하시는 시간과 인원이 있다면 몇 시간 전에 미리 연락 주시는 것을 권장합니다. 처음 이용하시는 분도 전화로 편하게 문의하시면 이용 방법부터 차근차근 안내해 드립니다.",
+  },
+  {
+    q: "다른 사이트에 적힌 두꺼비 가격·연락처가 여기와 다른데, 어느 쪽이 맞나요?",
+    a: `이 홈페이지에 안내된 인원별 가격과 전화번호(${site.phone})가 두꺼비가 직접 관리하는 공식 정보입니다. 다른 사이트에 다른 금액이나 번호가 적혀 있다면 두꺼비가 관리하는 정보가 아니므로, 예약 전에 공식 번호로 한 번 더 확인해 주세요.`,
+  },
+  {
+    q: "이용 가능한 나이가 정해져 있나요?",
+    a: "만 19세 이상 성인만 이용하실 수 있습니다. 방문하실 때 신분증 확인을 요청드릴 수 있으니 지참해 주세요.",
   },
 ];

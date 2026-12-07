@@ -30,21 +30,26 @@ export default function SeoContent() {
             <article>
               <h3 className="text-xl font-semibold md:text-2xl">제주 비키니룸의 중심, 신제주 신광로</h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
-                제주도 유흥을 찾는 분들이 가장 먼저 향하는 곳 중 하나가 신제주입니다. 제주 두꺼비를
-                검색해 찾아오시는 분들도 마찬가지로 이 일대를 먼저 살펴보게 됩니다. 제주공항에서
-                차량으로 약 10분 거리라 이동이 편하고, 숙소가 밀집해 방문 후 복귀도 수월합니다.
-                제주도 비키니룸 두꺼비는 그 중심인{" "}
-                <strong className="font-medium text-ink">{site.address}</strong>에 자리합니다.
+                제주에서 밤 시간을 보낼 곳을 찾는 분들이 가장 먼저 살펴보는 곳 중 하나가 신제주입니다.
+                제주공항에서 차량으로 약 10분 거리라 이동이 편하고, 주변에 숙소가 많아 방문 후 복귀도
+                수월합니다. 두꺼비는 이 일대의 큰길인 신광로,{" "}
+                <strong className="font-medium text-ink">{site.address}</strong>에 있습니다. 차가 없으셔도
+                예약 시 제주도권 무료 픽업을 요청하실 수 있습니다.
               </p>
             </article>
 
             <article>
               <h3 className="text-xl font-semibold md:text-2xl">제주도 비키니룸이란 무엇인가요</h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
-                비키니룸은 독립된 프라이빗 룸에서 음료와 대화를 즐기는 형태의 라운지를 뜻합니다.
-                제주 유흥 업소마다 구성과 요금 체계가 달라 처음에는 비교가 어렵습니다. 두꺼비는
-                인원별 정찰제를 적용해, 방문 전 안내받은 금액 그대로 이용하실 수 있습니다. 자세한
-                구성은{" "}
+                비키니룸은 응대 직원이 수영복·리조트 분위기의 테마 의상을 입고, 독립된 프라이빗 룸에서
+                음료와 대화를 함께하는 콘셉트 라운지입니다. 이름 때문에 야외 시설을 떠올리기 쉽지만
+                실제 이용은 실내 룸에서 이뤄지기 때문에 계절이나 날씨와 상관없이 일 년 내내 같은
+                분위기로 이용하실 수 있습니다. 업소마다 구성과 요금 체계가 달라 처음에는 비교가
+                어려운데, 두꺼비는 인원별 정찰 가격을{" "}
+                <Link href="#pricing" className="text-accent underline-offset-4 hover:underline">
+                  공식 요금 안내
+                </Link>
+                에 공개해 두었습니다. 자세한 구성은{" "}
                 <Link href="#features" className="text-accent underline-offset-4 hover:underline">
                   서비스 안내
                 </Link>
@@ -70,16 +75,12 @@ export default function SeoContent() {
             </article>
 
             <article>
-              <h3 className="text-xl font-semibold md:text-2xl">제주도 비키니룸 예약 전 확인해야 할 것</h3>
+              <h3 className="text-xl font-semibold md:text-2xl">이런 분들께 잘 맞습니다</h3>
               <p className="mt-4 text-[17px] leading-[1.8] text-sub">
-                제주도 비키니룸을 처음 알아보실 때 가장 많이 궁금해하시는 부분은 실제 결제 금액입니다.
-                업소마다 안내받은 금액과 방문 후 청구 금액이 다른 경우가 있어, 예약 시점에 인원별
-                총액과 포함 구성을 명확히 확인하는 것이 좋습니다. 두꺼비는 인원별 정찰제를 전화 상담
-                단계에서부터 안내해 드리며, 방문 후 추가 청구가 없습니다. 자세한 내용은{" "}
-                <Link href="#faq" className="text-accent underline-offset-4 hover:underline">
-                  자주 묻는 질문
-                </Link>
-                에서 확인하세요.
+                평범한 술자리보다 분위기가 확실히 다른 자리를 원하실 때, 생일이나 여행 마지막 밤처럼
+                기억에 남기고 싶은 날, 일행끼리만 조용히 시간을 보내고 싶을 때 찾으시는 분이 많습니다.
+                룸이 개별로 분리돼 있어 다른 손님과 마주칠 일이 적고, 신광로는 연동 번화가보다 차분한
+                편이라 오가는 길도 부담이 덜합니다. 만 19세 이상 성인만 이용하실 수 있습니다.
               </p>
             </article>
 

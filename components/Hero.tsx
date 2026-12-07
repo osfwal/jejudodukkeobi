@@ -4,16 +4,9 @@ import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { site } from "@/lib/site";
+import { site, priceTiers } from "@/lib/site";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
-
-const prices = [
-  { n: "1인", v: "₩320,000" },
-  { n: "2인", v: "₩440,000" },
-  { n: "3인", v: "₩560,000" },
-  { n: "4인~", v: "문의" },
-];
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -31,7 +24,7 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* 배경 영상 — 사진 없이 처음부터 바로 재생 */}
+      {/* 배경 영상 — 첫 프레임 포스터(21KB)를 먼저 그려 모바일 첫 화면을 빠르게 띄움 */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
         <video
           ref={videoRef}
@@ -39,7 +32,8 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster="/images/hero-poster.jpg"
           className="h-full w-full object-cover"
           aria-hidden
         >
@@ -65,16 +59,12 @@ export default function Hero() {
             Jeju · Sin-Jeju
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.08 }}
-            className="mt-6 text-hero font-bold text-white text-balance"
-          >
+          {/* H1은 애니메이션 없이 처음부터 표시 — 투명 상태로 시작하면 스크립트 로드 전까지 LCP가 늦어짐 */}
+          <h1 className="mt-6 text-hero font-bold text-white text-balance">
             제주도 비키니룸
             <br />
             <span className="text-accent">두꺼비</span>
-          </motion.h1>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -91,9 +81,8 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: 0.18 }}
             className="mt-7 max-w-xl text-lg font-light leading-relaxed text-white/85 md:text-xl"
           >
-            제주에서 보내는 가장 특별한 밤. 신제주 제주 비키니룸의 기준, 제주도 두꺼비
-            (영문 <strong className="font-semibold text-white">Dukkeobi</strong>, 제주 두꺼비·제주 비키니룸 두꺼비로도
-            검색해 찾아오시는 프리미엄 비키니룸 라운지)에서 방해받지 않는 온전한 시간을 경험하세요.
+            제주공항에서 차로 약 10분, 신제주 신광로에 있는 프라이빗 비키니룸 라운지입니다. 인원별
+            정찰 가격에 무료 픽업과 발렛까지, 처음 오시는 분도 편하게 이용하실 수 있도록 준비했습니다.
           </motion.p>
 
           <motion.div
@@ -119,22 +108,22 @@ export default function Hero() {
             transition={{ duration: 0.8, ease, delay: 0.36 }}
             className="mt-12 text-xs font-medium uppercase tracking-[0.2em] text-white/50"
           >
-            제주도 비키니룸 두꺼비 인원수별 가격
+            공식 인원별 가격
           </motion.p>
           <motion.ul
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.4 }}
             className="mt-3 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
-            aria-label="제주도 비키니룸 두꺼비 인원수별 가격"
+            aria-label="공식 인원별 가격"
           >
-            {prices.map((p) => (
+            {priceTiers.map((p) => (
               <li
-                key={p.n}
+                key={p.label}
                 className="rounded-3xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-md"
               >
-                <span className="block text-xs font-light tracking-widest text-white/70">{p.n}</span>
-                <span className="mt-1.5 block text-lg font-semibold text-white">{p.v}</span>
+                <span className="block text-xs font-light tracking-widest text-white/70">{p.label}</span>
+                <span className="mt-1.5 block text-lg font-semibold text-white">{p.display}</span>
               </li>
             ))}
           </motion.ul>
@@ -145,7 +134,11 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: 0.5 }}
             className="mt-3 text-xs text-white/45"
           >
-            * 자세한 주대는 문의주세요
+            * 포함 구성과 자세한 주대는{" "}
+            <a href="#pricing" className="underline underline-offset-4 hover:text-white/80">
+              요금 안내
+            </a>
+            를 참고하시거나 전화로 문의해 주세요
           </motion.p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site, faqs } from "@/lib/site";
+import { site, faqs, priceTiers } from "@/lib/site";
 import "./globals.css";
 
 // 확정된 도메인 (구매 진행 예정)
@@ -15,8 +15,9 @@ export const metadata: Metadata = {
     default: "제주도 비키니룸 두꺼비 공식홈페이지",
     template: "%s | 제주도 비키니룸 두꺼비 공식홈페이지",
   },
+  // 키워드 나열 대신 검색자가 바로 쓸 수 있는 정보(위치·공식 가격·예약)로 구성한 자연 문장
   description:
-    "제주도 비키니룸 두꺼비(Dukkeobi) 공식 홈페이지. 제주 비키니룸·제주도 두꺼비·제주 두꺼비·제주 비키니룸 두꺼비를 찾는다면 이곳, 신제주 프리미엄 비키니룸 라운지. 24시간 예약 010-9049-1953, 인원별 정찰제, 제주도권 무료 픽업·무료 발렛파킹.",
+    "제주도 비키니룸 두꺼비가 직접 운영하는 공식 홈페이지입니다. 제주공항에서 차로 약 10분 거리인 신제주 신광로 75에 있으며, 1인 32만원부터 시작하는 인원별 공식 가격과 무료 픽업·발렛, 24시간 예약 방법을 안내합니다.",
   keywords: [
     // 메인 키워드
     "제주도 비키니룸",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "제주도 비키니룸 두꺼비 공식홈페이지",
     title: "제주도 비키니룸 두꺼비 공식홈페이지",
     description:
-      "제주 비키니룸·제주도 두꺼비의 기준. 신제주 프리미엄 비키니룸 라운지. 24시간 예약, 인원별 정찰제, 무료 픽업·발렛파킹.",
+      "신제주 신광로의 프라이빗 비키니룸 라운지. 인원별 공식 가격, 무료 픽업·발렛, 24시간 예약 안내.",
     images: [
       { url: "/og-image.jpg", width: 1200, height: 630, alt: "제주도 비키니룸 두꺼비 Dukkeobi" },
     ],
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "제주도 비키니룸 두꺼비 공식홈페이지",
-    description: "제주 비키니룸·제주도 두꺼비의 기준. 신제주 프리미엄 비키니룸 라운지. 24시간 예약, 정찰제, 무료 픽업·발렛.",
+    description: "신제주 신광로의 프라이빗 비키니룸 라운지. 인원별 공식 가격, 무료 픽업·발렛, 24시간 예약 안내.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -93,16 +94,8 @@ const jsonLd = {
       "@id": `${siteUrl}/#business`,
       // ⚠️ 구글 마이 비즈니스(Business Profile) 등록 후, 거기 상호명과 정확히 일치시키세요 — NAP 일치가 로컬 SEO 핵심 신호
       name: "제주도 비키니룸 두꺼비",
-      alternateName: [
-        "두꺼비",
-        "Dukkeobi",
-        "제주 두꺼비",
-        "제주도 두꺼비",
-        "제주 비키니룸",
-        "제주도 비키니룸",
-        "제주 비키니룸 두꺼비",
-        "제주도 비키니룸 두꺼비 공식홈페이지",
-      ],
+      // 실제로 불리는 상호 변형만. "제주도 비키니룸" 같은 업종 일반명은 상호가 아니므로 넣지 않음
+      alternateName: ["두꺼비", "Dukkeobi", "제주 두꺼비", "제주도 두꺼비", "제주 비키니룸 두꺼비"],
       description:
         "제주시 신제주에 위치한 프리미엄 비키니룸 라운지. 인원별 정찰제, 제주도권 무료 픽업 및 무료 발렛파킹 제공.",
       url: siteUrl,
@@ -110,11 +103,14 @@ const jsonLd = {
       priceRange: "₩₩₩",
       currenciesAccepted: "KRW",
       // 인원별 정찰제 — 구글 검색결과 가격 리치 스니펫 노출용
-      makesOffer: [
-        { "@type": "Offer", name: "1인 이용료", price: "320000", priceCurrency: "KRW" },
-        { "@type": "Offer", name: "2인 이용료", price: "440000", priceCurrency: "KRW" },
-        { "@type": "Offer", name: "3인 이용료", price: "560000", priceCurrency: "KRW" },
-      ],
+      makesOffer: priceTiers
+        .filter((p) => p.amount)
+        .map((p) => ({
+          "@type": "Offer",
+          name: `${p.label} 이용료`,
+          price: String(p.amount),
+          priceCurrency: "KRW",
+        })),
       image: [
         `${siteUrl}/images/jejudo-dukkeobi-pool-lounge.jpg`,
       ],
@@ -149,6 +145,18 @@ const jsonLd = {
       alternateName: ["제주도 비키니룸 두꺼비 Dukkeobi", "제주 비키니룸 두꺼비", "제주도 두꺼비"],
       inLanguage: "ko-KR",
       publisher: { "@id": `${siteUrl}/#business` },
+    },
+    {
+      // 이 페이지가 업소 본인이 운영하는 공식 페이지이며 언제 갱신됐는지 명시 (화면의 "최종 업데이트"와 동일 값)
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: "제주도 비키니룸 두꺼비 공식홈페이지",
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#business` },
+      dateModified: site.updatedAt,
+      primaryImageOfPage: `${siteUrl}/images/jejudo-dukkeobi-pool-lounge.jpg`,
     },
     {
       "@type": "FAQPage",

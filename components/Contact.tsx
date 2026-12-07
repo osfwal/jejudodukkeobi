@@ -57,21 +57,21 @@ export default function Contact() {
                 <RevealItem as="div">
                   <InfoRow
                     icon={<MapPin size={18} strokeWidth={1.8} />}
-                    label="제주도 비키니룸 두꺼비 오시는 길"
+                    label="오시는 길"
                     value={site.address}
                   />
                 </RevealItem>
                 <RevealItem as="div">
                   <InfoRow
                     icon={<Clock size={18} strokeWidth={1.8} />}
-                    label="제주도 비키니룸 두꺼비 영업시간"
+                    label="영업시간"
                     value={site.hoursLine}
                   />
                 </RevealItem>
                 <RevealItem as="div">
                   <InfoRow
                     icon={<Phone size={18} strokeWidth={1.8} />}
-                    label="제주도 비키니룸 두꺼비 예약문의"
+                    label="공식 예약문의"
                     value={`${site.phone} · 연중무휴`}
                   />
                 </RevealItem>
@@ -79,7 +79,7 @@ export default function Contact() {
 
               <div className="mt-9 aspect-[16/10] overflow-hidden rounded-img border border-white/10 grayscale">
                 <iframe
-                  title="제주도 비키니룸 두꺼비 오시는 길 지도"
+                  title="두꺼비 위치 지도 (제주시 신광로 75)"
                   src={mapSrc}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
