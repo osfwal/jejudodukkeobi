@@ -37,7 +37,7 @@ lib/
   utils.ts          # cn()
 public/
   images/jejudo-dukkeobi-pool-lounge.jpg   # 보유 실사진 1장 (hero 포스터·인트로에 재사용)
-  videos/hero-v2.webm, hero-v2.mp4         # hero 배경 영상 (WebM 우선, MP4 폴백)
+  videos/hero-v2.mp4                       # hero 배경 영상 (H.264 재압축, 자동재생·음소거·반복)
   og-image.jpg                             # 공유 썸네일 1200×630, 위 사진에서 크롭
 tailwind.config.ts  # 디자인 토큰
 ```

@@ -16,17 +16,23 @@ export default function Hero() {
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
     // 모션 최소화 설정 사용자에게는 배경 영상을 첫 프레임에서 정지 (자동재생 X)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videoRef.current?.pause();
+      video.pause();
+      return;
     }
+    // autoPlay 속성이 무시되는 환경(하이드레이션 타이밍 등) 대비 — 음소거 상태를 확실히 한 뒤 직접 재생
+    video.muted = true;
+    video.play().catch(() => {});
   }, []);
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* 배경 영상 — 첫 프레임 포스터(WebP 13KB)를 먼저 그려 모바일 첫 화면을 빠르게 띄움.
-          WebM(VP9, 627KB) 우선, 미지원 브라우저는 MP4(H.264, 702KB). 원본 1.73MB 대비 약 60% 감량.
-          파일명을 -v2로 바꾼 이유: /videos/* 는 1년 immutable 캐시라 같은 이름으로 덮어쓰면 재방문자에게 갱신이 안 됨 */}
+      {/* 배경 영상 — 처음부터 바로 재생 (preload="auto" 유지). 포스터는 영상 첫 프레임이라 전환 튐 없음.
+          MP4(H.264) 단일 소스: WebM을 먼저 두면 일부 사파리가 WebM을 골라 놓고 재생 실패 후 MP4로 넘어가지 않는 문제가 있어 제외.
+          원본 1.73MB -> 재압축 702KB. 파일명 -v2: /videos/* 는 1년 immutable 캐시라 같은 이름으로 덮어쓰면 재방문자에게 갱신이 안 됨 */}
       <motion.div style={{ y: imageY }} className="absolute inset-0 -z-10 h-[118%]">
         <video
           ref={videoRef}
@@ -34,12 +40,11 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/images/hero-poster.webp"
           className="h-full w-full object-cover"
           aria-hidden
         >
-          <source src="/videos/hero-v2.webm" type="video/webm" />
           <source src="/videos/hero-v2.mp4" type="video/mp4" />
         </video>
       </motion.div>
