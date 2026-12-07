@@ -3,6 +3,9 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site, faqs, priceTiers } from "@/lib/site";
+// Pretendard 자체 호스팅 (npm 패키지) — 외부 CDN(jsdelivr) 연결·렌더링 차단 제거.
+// unicode-range 분할(dynamic subset)이라 페이지에 쓰인 글자 묶음만 내려받음.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 // 확정된 도메인 (구매 진행 예정)
@@ -102,7 +105,9 @@ const jsonLd = {
         "제주시 신제주에 위치한 프리미엄 비키니룸 라운지. 인원별 정찰제, 제주도권 무료 픽업 및 무료 발렛파킹 제공.",
       url: siteUrl,
       telephone: "+82-10-9049-1953",
-      priceRange: "₩₩₩",
+      // 구글 권장 형식(숫자 범위, 100자 미만) — 인원별 공식 가격 최저~최고
+      priceRange: `₩${priceTiers[0].amount!.toLocaleString("en-US")}~₩${priceTiers[2].amount!.toLocaleString("en-US")}`,
+      logo: `${siteUrl}/icon.png`,
       currenciesAccepted: "KRW",
       // 인원별 정찰제 — 구글이 업소 정보를 이해하는 데 쓰는 보조 신호 (검색결과에 가격 리치 스니펫이 뜨는 기능은 아님)
       makesOffer: priceTiers
@@ -113,8 +118,10 @@ const jsonLd = {
           price: String(p.amount),
           priceCurrency: "KRW",
         })),
+      // 구글 권장: 여러 화면비 이미지 제공 — 인트로 실사진(세로) + OG 이미지(가로 1200x630, 같은 매장 풀사이드)
       image: [
         `${siteUrl}/images/jejudo-bikiniroom-dukkeobi-pool-lounge.jpg`,
+        `${siteUrl}/og-image.jpg`,
       ],
       address: {
         "@type": "PostalAddress",
@@ -176,13 +183,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <head>
-        {/* 폰트 CDN 사전 연결 → LCP 개선 */}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
         {/* canonical은 metadata.alternates.canonical 이 자동 생성 (중복 방지) */}
       </head>
       <body className="font-sans antialiased">

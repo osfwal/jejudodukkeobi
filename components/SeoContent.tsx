@@ -116,6 +116,10 @@ export default function SeoContent() {
                 </a>
                 로 연락 주시면 빠르게 안내해 드립니다.
               </p>
+              <p className="mt-4 text-[17px] leading-[1.8] text-sub">
+                방문하실 때는 신분증을 챙겨 주세요. 자가용으로 오셨다면 발렛에 맡겨 두시고, 귀가하실
+                때는 직접 운전하지 마시고 대리운전이나 택시를 이용해 주세요.
+              </p>
             </article>
           </div>
         </Reveal>

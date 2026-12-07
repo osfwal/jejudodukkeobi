@@ -62,15 +62,25 @@ export default function Navbar() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={open}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        {/* 모바일: 스크롤 위치와 관계없이 상단에서 바로 전화 연결 */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={site.phoneHref}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white"
+            aria-label={`전화 예약 ${site.phone}`}
+          >
+            <Phone size={18} strokeWidth={2} />
+          </a>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
