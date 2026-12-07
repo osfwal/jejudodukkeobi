@@ -8,7 +8,7 @@ export default function Process() {
       <div className="max-w-2xl">
         <Reveal>
           <SectionLabel>How it works</SectionLabel>
-          <SectionTitle>세 번의 단계, 온전한 하루</SectionTitle>
+          <SectionTitle>예약부터 방문까지, 세 단계</SectionTitle>
         </Reveal>
       </div>
 

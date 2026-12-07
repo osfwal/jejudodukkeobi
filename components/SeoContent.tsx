@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 
 /**
  * 검색엔진이 읽을 실질 본문 섹션.
- * 메인 키워드: 제주도 비키니룸 / 제주 비키니룸 / 제주도 두꺼비 / 제주 두꺼비 / 제주도 비키니룸 두꺼비 / 제주 비키니룸 두꺼비
- * 서브 키워드: 제주도 유흥 / 제주 유흥
+ * 메인 키워드: 제주도 비키니룸 / 제주 비키니룸 / 제주도 두꺼비 / 제주 두꺼비
+ * "제주도 유흥"은 이 사이트 주제가 아니고 형제 포털(jejudoyuheung.co.kr)의 메인 키워드라 겨냥하지 않음.
  * 키워드를 억지로 반복하지 않고, 검색 의도(무엇을·어디서·얼마에)에 답하도록 작성.
  */
 export default function SeoContent() {
@@ -16,12 +16,13 @@ export default function SeoContent() {
         <Reveal className="lg:col-span-5">
           <SectionLabel>Guide</SectionLabel>
           <SectionTitle>
-            제주도 유흥,
+            제주도 비키니룸,
             <br />
-            어디로 가야 할까요
+            처음이라면 알아두세요
           </SectionTitle>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-sub">
-            처음 찾는 분도 헤매지 않도록, 제주 유흥의 기본부터 두꺼비의 이용 방법까지 정리했습니다.
+            처음 찾는 분도 헤매지 않도록, 비키니룸이 어떤 곳인지부터 두꺼비의 위치와 이용 방법까지
+            정리했습니다.
           </p>
         </Reveal>
 

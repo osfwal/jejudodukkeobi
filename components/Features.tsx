@@ -10,9 +10,9 @@ export default function Features() {
         <Reveal className="max-w-2xl">
           <SectionLabel>Service</SectionLabel>
           <SectionTitle>
-            머무는 순간을 위한
+            픽업부터 정찰제까지,
             <br />
-            네 가지 약속
+            두꺼비의 네 가지 서비스
           </SectionTitle>
         </Reveal>
         <Reveal>

@@ -18,22 +18,7 @@ export const metadata: Metadata = {
   // 키워드 나열 대신 검색자가 바로 쓸 수 있는 정보(위치·공식 가격·예약)로 구성한 자연 문장
   description:
     "제주도 비키니룸 두꺼비가 직접 운영하는 공식 홈페이지입니다. 제주공항에서 차로 약 10분 거리인 신제주 신광로 75에 있으며, 1인 33만원부터 시작하는 인원별 공식 가격과 무료 픽업·발렛, 24시간 예약 방법을 안내합니다.",
-  keywords: [
-    // 메인 키워드
-    "제주도 비키니룸",
-    "제주 비키니룸",
-    "제주도 두꺼비",
-    "제주 두꺼비",
-    "제주도 비키니룸 두꺼비",
-    "제주 비키니룸 두꺼비",
-    // 서브 키워드
-    "제주도 유흥",
-    "제주 유흥",
-    "제주 신광로 비키니룸",
-    "Dukkeobi 제주",
-    "jeju bikini room",
-    "jeju dukkeobi",
-  ],
+  // meta keywords는 구글이 순위에 쓰지 않으므로(공식 문서) 넣지 않음 — 경쟁사에 키워드 전략만 노출됨
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -102,7 +87,7 @@ const jsonLd = {
       telephone: "+82-10-9049-1953",
       priceRange: "₩₩₩",
       currenciesAccepted: "KRW",
-      // 인원별 정찰제 — 구글 검색결과 가격 리치 스니펫 노출용
+      // 인원별 정찰제 — 구글이 업소 정보를 이해하는 데 쓰는 보조 신호 (검색결과에 가격 리치 스니펫이 뜨는 기능은 아님)
       makesOffer: priceTiers
         .filter((p) => p.amount)
         .map((p) => ({

@@ -54,7 +54,7 @@ export const navLinks: NavLink[] = [
   { label: "요금", href: "#pricing" },
   { label: "서비스", href: "#features" },
   { label: "이용안내", href: "#process" },
-  { label: "유흥 가이드", href: "#guide" },
+  { label: "이용 가이드", href: "#guide" },
   { label: "FAQ", href: "#faq" },
 ];
 
